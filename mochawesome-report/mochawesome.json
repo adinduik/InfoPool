@@ -1,0 +1,123 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-06-22T12:04:28.289Z",
+    "end": "2026-06-22T12:05:50.809Z",
+    "duration": 82520,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "50c60eb7-355d-4f16-9880-c2570b16850c",
+      "title": "",
+      "fullFile": "C:\\Users\\ikechukwu.adindu\\New_InfoPool\\tests\\01_Login.js",
+      "file": "\\tests\\01_Login.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "df6cc82d-2a20-44e6-8113-725cf77fd27b",
+          "title": "Login Suite",
+          "fullFile": "C:\\Users\\ikechukwu.adindu\\New_InfoPool\\tests\\01_Login.js",
+          "file": "\\tests\\01_Login.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Login Suite\"",
+              "fullTitle": "Login Suite \"before all\" hook in \"Login Suite\"",
+              "timedOut": false,
+              "duration": 22461,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder()\n            .forBrowser(\"MicrosoftEdge\")\n            .build();\n        await driver.manage().window().maximize();\n        commands = new Commands(driver)",
+              "err": {},
+              "uuid": "f8dadaa4-8155-4061-affd-e65ab16ba55d",
+              "parentUUID": "df6cc82d-2a20-44e6-8113-725cf77fd27b",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Search",
+              "fullTitle": "Login Suite Search",
+              "timedOut": true,
+              "duration": 60055,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "await commands.pageLaunch()\nawait commands.login()\nconst searchElement = await driver.wait(\n    until.elementLocated(Locators.searchQueryLocator))\nawait searchElement.sendKeys(data.test_accountNumber)\nconst dropdownElement = await driver.wait(until.elementLocated(\n    Locators.integratedSystemsDropdownLocator))\nawait driver.wait(\n    until.elementIsVisible(dropdownElement)\n)\nconst select = new Select(dropdownElement)\nawait select.selectByValue(data.integratedSystems[3])\nconst queryDropdownElement = await driver.wait(until.elementLocated(\n    Locators.queryTypeLocator))\nawait driver.wait(\n    until.elementIsVisible(queryDropdownElement)\n)\nconst newSelect = new Select(queryDropdownElement)\nawait newSelect.selectByValue(data.accountQueryType[0])\nconst tranDateDropdownElement = await driver.wait(until.elementLocated(\n    Locators.tranDateLocator))\nawait driver.wait(\n    until.elementIsVisible(tranDateDropdownElement)\n)\nconst nuSelect = new Select(tranDateDropdownElement)\nawait nuSelect.selectByValue(data.tranDate[0])\nconst startdate = await driver.wait(\n    until.elementLocated(Locators.startDateLocator)\n)\nawait driver.wait(\n    until.elementIsVisible(startdate)\n)\nawait driver.executeScript(\n    \"arguments[0].value = arguments[1]\",\n    startdate,\n    data.startDate\n)\nconst enddate = await driver.wait(\n    until.elementLocated(Locators.endDateLocator)\n)\nawait driver.wait(\n    until.elementIsVisible(enddate)\n)\nawait driver.executeScript(\n    \"arguments[0].value = arguments[1]\",\n    enddate,\n    data.endDate\n)\nawait driver.findElement(Locators.searchButtonLocator).click()\nconst custNameElement = await driver.wait(until.elementLocated(\n    Locators.customerNameLocator))\nconst customerName = await custNameElement.getText()\nexpect(customerName).to.equal(data.customerName)",
+              "err": {
+                "message": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (C:\\Users\\ikechukwu.adindu\\New_InfoPool\\tests\\01_Login.js)",
+                "estack": "Error: Timeout of 60000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (C:\\Users\\ikechukwu.adindu\\New_InfoPool\\tests\\01_Login.js)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)",
+                "diff": null
+              },
+              "uuid": "48d653ae-fb71-4783-af40-3cfe08b1f736",
+              "parentUUID": "df6cc82d-2a20-44e6-8113-725cf77fd27b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "48d653ae-fb71-4783-af40-3cfe08b1f736"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 60055,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 0
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.6"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
